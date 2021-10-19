@@ -3,7 +3,7 @@
    git clean -xdf \
      && git submodule init && git submodule update \
      && yarn install \
-     && yarn define-proto
+     && yarn codegen
    ```
 2. Ensure all `src/*` changes are checked-in
 3. `yarn build`
