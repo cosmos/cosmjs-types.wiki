@@ -2,15 +2,13 @@
    ```
    git clean -xdf \
      && git submodule init && git submodule update \
-     && yarn install \
-     && yarn codegen
+     && npm install \
+     && npm run codegen
    ```
 2. Ensure all `src/*` changes are checked-in
-3. `yarn build`
-4. `export NEW_VERSION="0.2.0"`
-5. `yarn version "$NEW_VERSION"`
-6. `git add package.json .yarn/versions`
-7. `git commit -m "Set version $NEW_VERSION"`
-8. `git tag "v$NEW_VERSION"`
+3. Update CHANGELOG and package.json; 
+4. Update lockfile and build: `npm install && npm run build`
+5. `export NEW_VERSION=$(jq -r .version < package.json)`
+6. Commit and tag `git add CHANGELOG.md package.json package-lock.json && git commit -m "Set version $NEW_VERSION" && git tag "v$NEW_VERSION"`
 9. `npm publish` or `npm publish --tag next`
 10. `git push && git push --tags`
