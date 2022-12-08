@@ -20,3 +20,9 @@ If a version was published to `next` before.
 ```
 npm dist-tag add cosmjs-types@<version> latest 
 ```
+
+Or remove next entirely:
+
+```
+npm dist-tag rm cosmjs-types next
+```
