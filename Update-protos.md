@@ -1,4 +1,4 @@
-In `protos/cosmos-sdk`
+In `protos/cosmos-sdk-src`
 1. `git fetch`
 2. `git checkout vXX.YY.ZZ`
 
